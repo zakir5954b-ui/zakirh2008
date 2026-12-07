@@ -187,6 +187,33 @@
     if (e.key === 'Escape' && !panel.hidden) toggle(false);
   });
 
+  function staticFallbackAnswer(question) {
+    const q = question.toLowerCase();
+    if (/(copy|reverse|why|grok|built|portfolio)/.test(q)) {
+      return (
+        "I rebuilt an existing site's front-end as a deliberate reverse-engineering exercise, using Grok live " +
+        "to analyze structure, layout and interactions, then recreated it with Astro and Grok's help " +
+        "(Grok also helped write the reverse-engineering documentation). On top of it I built an original " +
+        '"Ask Grok" Q&A modal in vanilla JS, currently running in local-fallback mode and ready to connect ' +
+        "to the xAI API. I'd like to join Grok for Builders to wire it to the live API, test latency and " +
+        "prompt behavior, and give the team feedback."
+      );
+    }
+    if (/(ai|tool|claude|codex|antigravity|manus)/.test(q)) {
+      return "Zakir's top AI tools are: 1) Claude, 2) Codex, 3) Antigravity, and 4) Manus AI. He uses them for coding, research, and rapid prototyping.";
+    }
+    if (/(edit|video|vfx|motion|cut)/.test(q)) {
+      return "Zakir creates high-energy video edits with beat-synced cuts, custom motion curves, camera shake, and frame-by-frame visual effects.";
+    }
+    if (/(anime|manga|manhwa|football|ronaldo|orv|lookism|fav)/.test(q)) {
+      return "Zakir's favorites include 1) Omniscient Reader's Viewpoint (ORV), 2) Lookism, 3) Jujutsu Kaisen, 4) Dragon Ball, and 5) Cristiano Ronaldo.";
+    }
+    if (/(contact|instagram|insta|email|reach|social)/.test(q)) {
+      return "You can reach Zakir on Instagram at @zakirh.2008 (https://www.instagram.com/zakirh.2008) or via zakir5954b@gmail.com.";
+    }
+    return "Zakir Hussain is a Creative Developer & Digital Artist building interactive websites, 3D scenes, and frame-by-frame video edits (https://zakirhu2008.web.app/). Ask about his AI tools, video edits, favorites, or why it says copy user!";
+  }
+
   async function askGrok(question) {
     const q = question.trim();
     if (!q) return;
@@ -200,6 +227,12 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: q })
       });
+      if (res.status === 404 || res.status === 405) {
+        out.textContent = staticFallbackAnswer(q);
+        meta.hidden = false;
+        meta.textContent = 'Model: local-fallback (static hosting — run serve.py with XAI_API_KEY for live Grok API)';
+        return;
+      }
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         out.textContent = data.error || `Request failed (HTTP ${res.status}).`;
@@ -211,7 +244,9 @@
         meta.textContent = `Model: ${data.model} • ${data.latencyMs ?? '?'} ms`;
       }
     } catch {
-      out.textContent = 'Grok backend unavailable. Run locally with python serve.py and XAI_API_KEY set.';
+      out.textContent = staticFallbackAnswer(q);
+      meta.hidden = false;
+      meta.textContent = 'Model: local-fallback (static hosting — run serve.py with XAI_API_KEY for live Grok API)';
     } finally {
       sendBtn.disabled = false;
     }
