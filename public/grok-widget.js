@@ -1,68 +1,73 @@
 (() => {
   const style = document.createElement('style');
   style.textContent = `
-    #grok-fab {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      z-index: 9998;
+    #grok-header-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 0.95rem;
-      background: rgba(5, 5, 5, 0.92);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
+      gap: 0.45rem;
+      background: none;
+      border: none;
+      padding: 0;
+      color: #ffffff;
+      font-family: var(--font-offbit, ui-monospace, SFMono-Regular, Menlo, monospace);
+      font-size: 0.875rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      mix-blend-mode: difference;
+      text-shadow: 0 0 0.2rem rgba(255, 255, 255, 0.75);
+      transition: opacity 0.25s ease;
     }
-    #grok-fab:hover { border-color: #adfaa7; transform: translateY(-1px); }
-    #grok-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #adfaa7;
-      box-shadow: 0 0 8px #adfaa7;
+    #grok-header-btn:hover { opacity: 0.7; }
+    #grok-header-btn .grok-bars {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 12px;
+    }
+    #grok-header-btn .grok-bars span {
+      display: block;
+      height: 1.5px;
+      width: 100%;
+      background: currentColor;
     }
     #grok-panel {
       position: fixed;
+      top: 3.75rem;
       right: 1.25rem;
-      bottom: 4.25rem;
       z-index: 9998;
       width: min(360px, calc(100vw - 2.5rem));
-      background: rgba(8, 9, 10, 0.96);
-      color: #f2f4f5;
-      border: 1px solid rgba(173, 250, 167, 0.45);
+      background: rgba(5, 5, 5, 0.94);
+      color: #e6e6e6;
+      border: 1px solid rgba(255, 255, 255, 0.3);
       padding: 1rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-doto, ui-monospace, SFMono-Regular, Menlo, monospace);
       font-size: 0.8rem;
       backdrop-filter: blur(10px);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
     }
     #grok-panel[hidden] { display: none; }
     .grok-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.7rem;
-      font-size: 0.72rem;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-offbit, ui-monospace, monospace);
+      font-size: 0.75rem;
+      font-weight: 700;
       letter-spacing: 0.1em;
-      color: #adfaa7;
+      color: #ffffff;
     }
     .grok-close {
       background: none;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ccc;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #bcbcbc;
       padding: 0.15rem 0.45rem;
       font-size: 0.68rem;
       cursor: pointer;
     }
+    .grok-close:hover { color: #ffffff; border-color: #ffffff; }
     .grok-chips {
       display: flex;
       flex-wrap: wrap;
@@ -70,14 +75,14 @@
       margin-bottom: 0.75rem;
     }
     .grok-chip {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #cde7e9;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #d9d9d9;
       padding: 0.25rem 0.5rem;
       font-size: 0.68rem;
       cursor: pointer;
     }
-    .grok-chip:hover { border-color: #adfaa7; }
+    .grok-chip:hover { border-color: #ffffff; color: #ffffff; }
     .grok-form {
       display: flex;
       gap: 0.45rem;
@@ -85,28 +90,30 @@
     .grok-input {
       flex: 1;
       min-width: 0;
-      background: #050505;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
       padding: 0.45rem 0.6rem;
       font-size: 0.78rem;
       outline: none;
     }
-    .grok-input:focus { border-color: #adfaa7; }
+    .grok-input:focus { border-color: #ffffff; }
     .grok-send {
-      background: #adfaa7;
-      color: #050505;
+      background: #ffffff;
+      color: #000000;
       border: none;
       padding: 0.45rem 0.75rem;
       font-weight: 700;
       font-size: 0.72rem;
+      letter-spacing: 0.06em;
       cursor: pointer;
     }
+    .grok-send:hover { background: #d9d9d9; }
     .grok-send:disabled { opacity: 0.5; cursor: wait; }
     .grok-out {
       margin-top: 0.75rem;
       padding-top: 0.65rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
       line-height: 1.45;
       color: #e6e6e6;
       white-space: pre-wrap;
@@ -114,15 +121,28 @@
     .grok-meta {
       margin-top: 0.45rem;
       font-size: 0.66rem;
-      color: #8b949e;
+      color: #9a9a9a;
     }
   `;
   document.head.appendChild(style);
 
-  const fab = document.createElement('button');
-  fab.id = 'grok-fab';
-  fab.type = 'button';
-  fab.innerHTML = '<span id="grok-dot" aria-hidden="true"></span><span>ASK GROK</span>';
+  const btn = document.createElement('button');
+  btn.id = 'grok-header-btn';
+  btn.type = 'button';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span>ASK GROK</span><span class="grok-bars" aria-hidden="true"><span></span><span></span><span></span></span>';
+
+  const headerSlot = document.querySelector('[data-header] .container > div:last-child');
+  if (headerSlot) {
+    headerSlot.classList.add('pointer-events-auto');
+    headerSlot.appendChild(btn);
+  } else {
+    btn.style.position = 'fixed';
+    btn.style.top = '1.25rem';
+    btn.style.right = '1.25rem';
+    btn.style.zIndex = '999';
+    document.body.appendChild(btn);
+  }
 
   const panel = document.createElement('section');
   panel.id = 'grok-panel';
@@ -130,7 +150,7 @@
   panel.setAttribute('aria-label', 'Ask Grok about Zakir');
   panel.innerHTML = `
     <div class="grok-head">
-      <span>GROK // PORTFOLIO Q&amp;A</span>
+      <span>&gt; ASK GROK</span>
       <button type="button" class="grok-close" id="grok-close">ESC</button>
     </div>
     <div class="grok-chips">
@@ -146,7 +166,6 @@
     <div class="grok-meta" id="grok-meta" hidden></div>
   `;
 
-  document.body.appendChild(fab);
   document.body.appendChild(panel);
 
   const input = panel.querySelector('#grok-input');
@@ -155,11 +174,13 @@
   const meta = panel.querySelector('#grok-meta');
 
   const toggle = (force) => {
-    panel.hidden = typeof force === 'boolean' ? !force : !panel.hidden;
-    if (!panel.hidden) input.focus();
+    const nextOpen = typeof force === 'boolean' ? force : panel.hidden;
+    panel.hidden = !nextOpen;
+    btn.setAttribute('aria-expanded', String(nextOpen));
+    if (nextOpen) input.focus();
   };
 
-  fab.addEventListener('click', () => toggle());
+  btn.addEventListener('click', () => toggle());
   panel.querySelector('#grok-close').addEventListener('click', () => toggle(false));
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !panel.hidden) toggle(false);
