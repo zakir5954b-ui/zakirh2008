@@ -33,11 +33,16 @@ def local_fallback_answer(question):
     q = question.lower()
     if any(w in q for w in ('copy', 'reverse', 'why', 'grok', 'built', 'portfolio')):
         return (
-            "Zakir reverse-engineered an existing Astro front-end as a deliberate learning exercise "
-            "(that's why his portfolio says \"I am a copy user\"). He used Grok to analyze the structure, "
-            "layout, interactions, and logic, recreated it as a responsive customized site, and built "
-            "this custom Grok-powered Q&A modal using the xAI API, a local proxy, and vanilla JS—gaining "
-            "hands-on experience with API latency and prompt reliability."
+            'Built a full website by reverse-engineering an existing front-end as a deliberate learning exercise '
+            '(my portfolio even says "I am a copy user").\n\n'
+            'Used Grok live to analyze the structure, layout, interactions, and logic, then recreated it as a '
+            'working, responsive site with Astro + Grok assistance. Grok helped break down the original design, '
+            'suggest better structure, write cleaner code, and iterate fast. It also helped me write the '
+            'reverse-engineering report/documentation.\n\n'
+            'Beyond the recreation, I added a custom Grok-powered Q&A modal using the xAI API, a serverless '
+            'proxy, and vanilla JS. You can see the full reverse-engineering process on the live site and the '
+            'custom Grok integration code in my GitHub repo.\n'
+            'Through this build I gained practical experience with API latency and prompt reliability — happy to share feedback.'
         )
     if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
         return (
@@ -70,11 +75,16 @@ def local_fallback_answer(question):
     q = question.lower()
     if any(w in q for w in ('copy', 'reverse', 'why', 'grok', 'built', 'portfolio')):
         return (
-            "Zakir reverse-engineered an existing Astro front-end as a deliberate learning exercise "
-            "(that's why his portfolio says \"I am a copy user\"). He used Grok to analyze the structure, "
-            "layout, interactions, and logic, recreated it as a responsive customized site, and built "
-            "this custom Grok-powered Q&A modal using the xAI API, a local proxy, and vanilla JS—gaining "
-            "hands-on experience with API latency and prompt reliability."
+            'Built a full website by reverse-engineering an existing front-end as a deliberate learning exercise '
+            '(my portfolio even says "I am a copy user").\n\n'
+            'Used Grok live to analyze the structure, layout, interactions, and logic, then recreated it as a '
+            'working, responsive site with Astro + Grok assistance. Grok helped break down the original design, '
+            'suggest better structure, write cleaner code, and iterate fast. It also helped me write the '
+            'reverse-engineering report/documentation.\n\n'
+            'Beyond the recreation, I added a custom Grok-powered Q&A modal using the xAI API, a serverless '
+            'proxy, and vanilla JS. You can see the full reverse-engineering process on the live site and the '
+            'custom Grok integration code in my GitHub repo.\n'
+            'Through this build I gained practical experience with API latency and prompt reliability — happy to share feedback.'
         )
     if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
         return (
