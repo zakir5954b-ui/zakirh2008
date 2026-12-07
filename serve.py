@@ -28,6 +28,64 @@ def load_dotenv():
 
 load_dotenv()
 
+
+def local_fallback_answer(question):
+    q = question.lower()
+    if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
+        return (
+            "Zakir's top AI tools are: 1) Claude, 2) Codex, 3) Antigravity, and 4) Manus AI. "
+            "He uses them for coding, research, and rapid prototyping."
+        )
+    if any(w in q for w in ('edit', 'video', 'vfx', 'motion', 'cut')):
+        return (
+            "Zakir creates high-energy video edits with beat-synced cuts, custom motion curves, "
+            "camera shake, and frame-by-frame visual effects."
+        )
+    if any(w in q for w in ('anime', 'manga', 'manhwa', 'football', 'ronaldo', 'orv', 'lookism', 'fav')):
+        return (
+            "Zakir's favorites include 1) Omniscient Reader's Viewpoint (ORV), 2) Lookism, "
+            "3) Jujutsu Kaisen, 4) Dragon Ball, and 5) Cristiano Ronaldo."
+        )
+    if any(w in q for w in ('contact', 'instagram', 'insta', 'email', 'reach', 'social')):
+        return (
+            "You can reach Zakir on Instagram at @zakirh.2008 "
+            "(https://www.instagram.com/zakirh.2008) or via zakir5954b@gmail.com."
+        )
+    return (
+        "Zakir Hussain is a Creative Developer & Digital Artist building interactive websites, "
+        "3D scenes, and frame-by-frame video edits (https://zakirhu2008.web.app/). "
+        "Ask about his AI tools, video edits, favorites, or Instagram!"
+    )
+
+
+def local_fallback_answer(question):
+    q = question.lower()
+    if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
+        return (
+            "Zakir's top AI tools are: 1) Claude, 2) Codex, 3) Antigravity, and 4) Manus AI. "
+            "He uses them for coding, research, and rapid prototyping."
+        )
+    if any(w in q for w in ('edit', 'video', 'vfx', 'motion', 'cut')):
+        return (
+            "Zakir creates high-energy video edits with beat-synced cuts, custom motion curves, "
+            "camera shake, and frame-by-frame visual effects."
+        )
+    if any(w in q for w in ('anime', 'manga', 'manhwa', 'football', 'ronaldo', 'orv', 'lookism', 'fav')):
+        return (
+            "Zakir's favorites include 1) Omniscient Reader's Viewpoint (ORV), 2) Lookism, "
+            "3) Jujutsu Kaisen, 4) Dragon Ball, and 5) Cristiano Ronaldo."
+        )
+    if any(w in q for w in ('contact', 'instagram', 'insta', 'email', 'reach', 'social')):
+        return (
+            "You can reach Zakir on Instagram at @zakirh.2008 "
+            "(https://www.instagram.com/zakirh.2008) or via zakir5954b@gmail.com."
+        )
+    return (
+        "Zakir Hussain is a Creative Developer & Digital Artist building interactive websites, "
+        "3D scenes, and frame-by-frame video edits (https://zakirhu2008.web.app/). "
+        "Ask about his AI tools, video edits, favorites, or Instagram!"
+    )
+
 PORTFOLIO_CONTEXT = (
     "You are an assistant embedded on Zakir Hussain's portfolio website (https://zakirhu2008.web.app/). "
     "Answer concisely in 2-4 sentences based on these facts:\n"
@@ -76,11 +134,6 @@ class Handler(SimpleHTTPRequestHandler):
             self._send_json(503, {'error': 'Local reconstruction: contact delivery is not configured.'})
             return
 
-        api_key = os.environ.get('XAI_API_KEY', '').strip()
-        if not api_key:
-            self._send_json(503, {'error': 'XAI_API_KEY is not set. Export XAI_API_KEY and restart serve.py.'})
-            return
-
         try:
             length = int(self.headers.get('Content-Length', '0'))
             raw = self.rfile.read(min(length, 4096))
@@ -94,7 +147,20 @@ class Handler(SimpleHTTPRequestHandler):
             self._send_json(400, {'error': 'Question must be between 1 and 300 characters.'})
             return
 
+        api_key = os.environ.get('XAI_API_KEY', '').strip()
+        if not api_key:
+            started = time.perf_counter()
+            answer = local_fallback_answer(question)
+            latency_ms = round((time.perf_counter() - started) * 1000)
+            self._send_json(200, {
+                'answer': answer,
+                'model': 'local-fallback (set XAI_API_KEY for live Grok API)',
+                'latencyMs': latency_ms,
+            })
+            return
+
         model = os.environ.get('GROK_MODEL', 'grok-3-mini')
+        base_url = os.environ.get('GROK_BASE_URL', 'https://api.x.ai/v1/chat/completions').strip()
         req_body = json.dumps({
             'model': model,
             'messages': [
@@ -106,7 +172,7 @@ class Handler(SimpleHTTPRequestHandler):
         }).encode('utf-8')
 
         req = urllib.request.Request(
-            'https://api.x.ai/v1/chat/completions',
+            base_url,
             data=req_body,
             headers={
                 'Content-Type': 'application/json',
