@@ -38,11 +38,11 @@ def local_fallback_answer(question):
             'Used Grok live to analyze the structure, layout, interactions, and logic, then recreated it as a '
             'working, responsive site with Astro + Grok assistance. Grok helped break down the original design, '
             'suggest better structure, write cleaner code, and iterate fast. It also helped me write the '
-            'reverse-engineering report/documentation.\n\n'
-            'Beyond the recreation, I added a custom Grok-powered Q&A modal using the xAI API, a serverless '
-            'proxy, and vanilla JS. You can see the full reverse-engineering process on the live site and the '
-            'custom Grok integration code in my GitHub repo.\n'
-            'Through this build I gained practical experience with API latency and prompt reliability — happy to share feedback.'
+            'reverse-engineering documentation.\n\n'
+            'I also added a custom "Ask Grok" Q&A modal with vanilla JS. It is currently running in local-fallback '
+            'mode (ready for the xAI API — just needs the API key). You can see the full process on the live site '
+            'and the code in my GitHub.\n\n'
+            "I'd love to connect it to the real Grok API and share feedback on latency and prompt behavior."
         )
     if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
         return (
@@ -80,11 +80,11 @@ def local_fallback_answer(question):
             'Used Grok live to analyze the structure, layout, interactions, and logic, then recreated it as a '
             'working, responsive site with Astro + Grok assistance. Grok helped break down the original design, '
             'suggest better structure, write cleaner code, and iterate fast. It also helped me write the '
-            'reverse-engineering report/documentation.\n\n'
-            'Beyond the recreation, I added a custom Grok-powered Q&A modal using the xAI API, a serverless '
-            'proxy, and vanilla JS. You can see the full reverse-engineering process on the live site and the '
-            'custom Grok integration code in my GitHub repo.\n'
-            'Through this build I gained practical experience with API latency and prompt reliability — happy to share feedback.'
+            'reverse-engineering documentation.\n\n'
+            'I also added a custom "Ask Grok" Q&A modal with vanilla JS. It is currently running in local-fallback '
+            'mode (ready for the xAI API — just needs the API key). You can see the full process on the live site '
+            'and the code in my GitHub.\n\n'
+            "I'd love to connect it to the real Grok API and share feedback on latency and prompt behavior."
         )
     if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
         return (
