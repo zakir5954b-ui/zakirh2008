@@ -115,11 +115,10 @@ PORTFOLIO_CONTEXT = (
     "2) Lookism, 3) Jujutsu Kaisen, 4) Dragon Ball, 5) Cristiano Ronaldo.\n"
     "  3) MY EDITS: High-energy video edits, beat-synced cuts, custom motion curves, camera shake, and VFX.\n"
     "  4) BEST AI TOOLS: 1) Claude, 2) Codex, 3) Antigravity, 4) Manus AI.\n"
-    "- Why 'I am a copy user': Zakir reverse-engineered an existing Astro front-end as a deliberate "
-    "learning exercise using Grok to analyze the structure, layout, interactions, and logic, then "
-    "recreated and customized it with his own content and added a custom Grok-powered Q&A modal "
-    "(xAI API + local Python proxy + vanilla JS), gaining hands-on experience with API latency and "
-    "prompt reliability.\n"
+    "- Why 'I am a copy user': Zakir rebuilt an existing site's front-end as a deliberate "
+    "reverse-engineering exercise using Grok live to analyze structure, layout, and interactions, "
+    "then recreated it with GPT 6 Astra and Grok's help (Grok also helped write the reverse-engineering "
+    "documentation) and added an original 'Ask Grok' Q&A modal in vanilla JS.\n"
     "- If asked something outside these facts, say you only have info from Zakir's portfolio."
 )
 
