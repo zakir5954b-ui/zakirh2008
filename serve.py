@@ -33,16 +33,12 @@ def local_fallback_answer(question):
     q = question.lower()
     if any(w in q for w in ('copy', 'reverse', 'why', 'grok', 'built', 'portfolio')):
         return (
-            'Built a full website by reverse-engineering an existing front-end as a deliberate learning exercise '
-            '(my portfolio even says "I am a copy user").\n\n'
-            'Used Grok live to analyze the structure, layout, interactions, and logic, then recreated it as a '
-            'working, responsive site with Astro + Grok assistance. Grok helped break down the original design, '
-            'suggest better structure, write cleaner code, and iterate fast. It also helped me write the '
-            'reverse-engineering documentation.\n\n'
-            'I also added a custom "Ask Grok" Q&A modal with vanilla JS. It is currently running in local-fallback '
-            'mode (ready for the xAI API — just needs the API key). You can see the full process on the live site '
-            'and the code in my GitHub.\n\n'
-            "I'd love to connect it to the real Grok API and share feedback on latency and prompt behavior."
+            "I rebuilt an existing site's front-end as a deliberate reverse-engineering exercise, using Grok live "
+            "to analyze structure, layout and interactions, then recreated it with Astro and Grok's help "
+            "(Grok also helped write the reverse-engineering documentation). On top of it I built an original "
+            '"Ask Grok" Q&A modal in vanilla JS, currently running in local-fallback mode and ready to connect '
+            "to the xAI API. I'd like to join Grok for Builders to wire it to the live API, test latency and "
+            "prompt behavior, and give the team feedback."
         )
     if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
         return (
@@ -75,16 +71,12 @@ def local_fallback_answer(question):
     q = question.lower()
     if any(w in q for w in ('copy', 'reverse', 'why', 'grok', 'built', 'portfolio')):
         return (
-            'Built a full website by reverse-engineering an existing front-end as a deliberate learning exercise '
-            '(my portfolio even says "I am a copy user").\n\n'
-            'Used Grok live to analyze the structure, layout, interactions, and logic, then recreated it as a '
-            'working, responsive site with Astro + Grok assistance. Grok helped break down the original design, '
-            'suggest better structure, write cleaner code, and iterate fast. It also helped me write the '
-            'reverse-engineering documentation.\n\n'
-            'I also added a custom "Ask Grok" Q&A modal with vanilla JS. It is currently running in local-fallback '
-            'mode (ready for the xAI API — just needs the API key). You can see the full process on the live site '
-            'and the code in my GitHub.\n\n'
-            "I'd love to connect it to the real Grok API and share feedback on latency and prompt behavior."
+            "I rebuilt an existing site's front-end as a deliberate reverse-engineering exercise, using Grok live "
+            "to analyze structure, layout and interactions, then recreated it with Astro and Grok's help "
+            "(Grok also helped write the reverse-engineering documentation). On top of it I built an original "
+            '"Ask Grok" Q&A modal in vanilla JS, currently running in local-fallback mode and ready to connect '
+            "to the xAI API. I'd like to join Grok for Builders to wire it to the live API, test latency and "
+            "prompt behavior, and give the team feedback."
         )
     if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
         return (
