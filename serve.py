@@ -12,6 +12,21 @@ import urllib.request
 import webbrowser
 
 ROOT = Path(__file__).resolve().parent / 'public'
+ENV_FILE = Path(__file__).resolve().parent / '.env'
+
+
+def load_dotenv():
+    if not ENV_FILE.is_file():
+        return
+    for line in ENV_FILE.read_text(encoding='utf-8').splitlines():
+        line = line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, value = line.split('=', 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+load_dotenv()
 
 PORTFOLIO_CONTEXT = (
     "You are an assistant embedded on Zakir Hussain's portfolio website (https://zakirhu2008.web.app/). "
