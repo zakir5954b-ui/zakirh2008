@@ -1,0 +1,5 @@
+.firebase/
+__pycache__/
+*.pyc
+source-manifest.json
+local-changes.json
