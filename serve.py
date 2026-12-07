@@ -3,12 +3,29 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import argparse
 import json
+import os
 import threading
-import webbrowser
-import urllib.request
+import time
 import traceback
+import urllib.error
+import urllib.request
+import webbrowser
 
 ROOT = Path(__file__).resolve().parent / 'public'
+
+PORTFOLIO_CONTEXT = (
+    "You are an assistant embedded on Zakir Hussain's portfolio website (https://zakirhu2008.web.app/). "
+    "Answer concisely in 2-4 sentences based on these facts:\n"
+    "- Name: Zakir Hussain, Creative Developer & Digital Artist.\n"
+    "- Instagram: @zakirh.2008.\n"
+    "- Showcase sections:\n"
+    "  1) ME: Personal visual showcase of Zakir Hussain.\n"
+    "  2) FAV ANIME, MANGA, MANHWA & FOOTBALL PLAYER: 1) Omniscient Reader's Viewpoint (ORV), "
+    "2) Lookism, 3) Jujutsu Kaisen, 4) Dragon Ball, 5) Cristiano Ronaldo.\n"
+    "  3) MY EDITS: High-energy video edits, beat-synced cuts, custom motion curves, camera shake, and VFX.\n"
+    "  4) BEST AI TOOLS: 1) Claude, 2) Codex, 3) Antigravity, 4) Manus AI.\n"
+    "- If asked something outside these facts, say you only have info from Zakir's portfolio."
+)
 
 class Handler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
@@ -31,13 +48,70 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-cache')
         super().end_headers()
 
-    def do_POST(self):
-        body=json.dumps({'error':'Local reconstruction: contact delivery is not configured.'}).encode()
-        self.send_response(503)
-        self.send_header('Content-Type','application/json')
-        self.send_header('Content-Length',str(len(body)))
+    def _send_json(self, status, payload):
+        body = json.dumps(payload).encode('utf-8')
+        self.send_response(status)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def do_POST(self):
+        if self.path != '/api/grok':
+            self._send_json(503, {'error': 'Local reconstruction: contact delivery is not configured.'})
+            return
+
+        api_key = os.environ.get('XAI_API_KEY', '').strip()
+        if not api_key:
+            self._send_json(503, {'error': 'XAI_API_KEY is not set. Export XAI_API_KEY and restart serve.py.'})
+            return
+
+        try:
+            length = int(self.headers.get('Content-Length', '0'))
+            raw = self.rfile.read(min(length, 4096))
+            data = json.loads(raw.decode('utf-8'))
+            question = str(data.get('question', '')).strip()
+        except Exception:
+            self._send_json(400, {'error': 'Invalid JSON request body.'})
+            return
+
+        if not question or len(question) > 300:
+            self._send_json(400, {'error': 'Question must be between 1 and 300 characters.'})
+            return
+
+        model = os.environ.get('GROK_MODEL', 'grok-3-mini')
+        req_body = json.dumps({
+            'model': model,
+            'messages': [
+                {'role': 'system', 'content': PORTFOLIO_CONTEXT},
+                {'role': 'user', 'content': question},
+            ],
+            'temperature': 0.3,
+            'max_tokens': 220,
+        }).encode('utf-8')
+
+        req = urllib.request.Request(
+            'https://api.x.ai/v1/chat/completions',
+            data=req_body,
+            headers={
+                'Content-Type': 'application/json',
+                'Authorization': f'Bearer {api_key}',
+            },
+            method='POST',
+        )
+
+        started = time.perf_counter()
+        try:
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            with opener.open(req, timeout=20) as resp:
+                result = json.loads(resp.read().decode('utf-8'))
+            answer = result['choices'][0]['message']['content'].strip()
+            latency_ms = round((time.perf_counter() - started) * 1000)
+            self._send_json(200, {'answer': answer, 'model': model, 'latencyMs': latency_ms})
+        except urllib.error.HTTPError as exc:
+            self._send_json(exc.code, {'error': f'xAI API returned HTTP {exc.code}.'})
+        except Exception:
+            self._send_json(502, {'error': 'Failed to reach xAI Grok API.'})
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)

@@ -1,3 +1,23 @@
+# Zakir Hussain Portfolio — Customized + Grok API Integration
+
+## Provenance & What I Built
+
+- **Base frontend:** This portfolio's static frontend (`public/_astro/`, `public/models/`, `public/splats/`) was reverse-engineered/adapted from an existing portfolio design (Dominik Fojcik — see attribution below) as a learning and customization exercise.
+- **What I added:**
+  - Personal content, portrait (`public/hero-portrait.png`), and showcase pages (`/me`, `/fav-anime`, `/my-edits`, `/best-ai-tools`).
+  - **Ask Grok Portfolio Q&A (`public/grok-widget.js` + `serve.py` `/api/grok`):** A floating CRT-styled Q&A widget backed by a server-side Python proxy calling `https://api.x.ai/v1/chat/completions` (`grok-3-mini` by default), keeping `XAI_API_KEY` strictly on the server and measuring response latency.
+
+## Run with Grok Integration
+
+```powershell
+$env:XAI_API_KEY = "your-xai-api-key"
+python serve.py --port 4173
+```
+
+Then open `http://127.0.0.1:4173` and click **ASK GROK** in the bottom-right corner.
+
+---
+
 # Fojcik portfolio: recovered frontend
 
 A local, runnable reconstruction of the public frontend inspected on 17 November 2026. This preserves the delivered graphics code and assets. It is not the author's original Astro source repository.
