@@ -1,5 +1,7 @@
 # Zakir Hussain Portfolio — Customized + Grok API Integration
 
+**Live Site:** https://zakirhu2008.web.app/
+
 ## Provenance & What I Built
 
 - **Base frontend:** This portfolio's static frontend (`public/_astro/`, `public/models/`, `public/splats/`) was reverse-engineered/adapted from an existing portfolio design (Dominik Fojcik — see attribution below) as a learning and customization exercise.
