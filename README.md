@@ -5,16 +5,24 @@
 - **Base frontend:** This portfolio's static frontend (`public/_astro/`, `public/models/`, `public/splats/`) was reverse-engineered/adapted from an existing portfolio design (Dominik Fojcik — see attribution below) as a learning and customization exercise.
 - **What I added:**
   - Personal content, portrait (`public/hero-portrait.png`), and showcase pages (`/me`, `/fav-anime`, `/my-edits`, `/best-ai-tools`).
-  - **Ask Grok Portfolio Q&A (`public/grok-widget.js` + `serve.py` `/api/grok`):** A floating CRT-styled Q&A widget backed by a server-side Python proxy calling `https://api.x.ai/v1/chat/completions` (`grok-3-mini` by default), keeping `XAI_API_KEY` strictly on the server and measuring response latency.
+  - **Ask Grok Portfolio Q&A (`public/grok-widget.js` + `serve.py` `/api/grok`):** A monochrome CRT-styled Q&A modal triggered from the top-right header (`ASK GROK ≡`) using vanilla JS and a local Python proxy. When `XAI_API_KEY` is set (via environment variable or `.env`), it calls `https://api.x.ai/v1/chat/completions` (`grok-3-mini` by default, configurable with `GROK_MODEL` and `GROK_BASE_URL`) and measures response latency. Without an API key, it runs in `local-fallback` mode so the Q&A modal works cleanly out of the box.
 
 ## Run with Grok Integration
+
+Copy `.env.example` to `.env` and add your xAI key (optional — without it, `serve.py` runs in `local-fallback` mode):
+
+```powershell
+python serve.py --port 4173
+```
+
+Or pass the key directly in PowerShell:
 
 ```powershell
 $env:XAI_API_KEY = "your-xai-api-key"
 python serve.py --port 4173
 ```
 
-Then open `http://127.0.0.1:4173` and click **ASK GROK** in the bottom-right corner.
+Then open `http://127.0.0.1:4173` and click **ASK GROK** in the top-right header.
 
 ---
 
