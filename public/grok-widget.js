@@ -192,7 +192,7 @@
     if (/(copy|reverse|why|grok|built|portfolio)/.test(q)) {
       return (
         "I rebuilt an existing site's front-end as a deliberate reverse-engineering exercise, using Grok live " +
-        "to analyze structure, layout and interactions, then recreated it with Astro and Grok's help " +
+        "to analyze structure, layout and interactions, then recreated it with GPT 6 Astra and Grok's help " +
         "(Grok also helped write the reverse-engineering documentation). On top of it I built an original " +
         '"Ask Grok" Q&A modal in vanilla JS, currently running in local-fallback mode and ready to connect ' +
         "to the xAI API. I'd like to join Grok for Builders to wire it to the live API, test latency and " +
