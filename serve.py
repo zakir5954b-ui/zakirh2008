@@ -31,6 +31,14 @@ load_dotenv()
 
 def local_fallback_answer(question):
     q = question.lower()
+    if any(w in q for w in ('copy', 'reverse', 'why', 'grok', 'built', 'portfolio')):
+        return (
+            "Zakir reverse-engineered an existing Astro front-end as a deliberate learning exercise "
+            "(that's why his portfolio says \"I am a copy user\"). He used Grok to analyze the structure, "
+            "layout, interactions, and logic, recreated it as a responsive customized site, and built "
+            "this custom Grok-powered Q&A modal using the xAI API, a local proxy, and vanilla JS—gaining "
+            "hands-on experience with API latency and prompt reliability."
+        )
     if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
         return (
             "Zakir's top AI tools are: 1) Claude, 2) Codex, 3) Antigravity, and 4) Manus AI. "
@@ -60,6 +68,14 @@ def local_fallback_answer(question):
 
 def local_fallback_answer(question):
     q = question.lower()
+    if any(w in q for w in ('copy', 'reverse', 'why', 'grok', 'built', 'portfolio')):
+        return (
+            "Zakir reverse-engineered an existing Astro front-end as a deliberate learning exercise "
+            "(that's why his portfolio says \"I am a copy user\"). He used Grok to analyze the structure, "
+            "layout, interactions, and logic, recreated it as a responsive customized site, and built "
+            "this custom Grok-powered Q&A modal using the xAI API, a local proxy, and vanilla JS—gaining "
+            "hands-on experience with API latency and prompt reliability."
+        )
     if any(w in q for w in ('ai', 'tool', 'claude', 'codex', 'antigravity', 'manus')):
         return (
             "Zakir's top AI tools are: 1) Claude, 2) Codex, 3) Antigravity, and 4) Manus AI. "
@@ -97,6 +113,11 @@ PORTFOLIO_CONTEXT = (
     "2) Lookism, 3) Jujutsu Kaisen, 4) Dragon Ball, 5) Cristiano Ronaldo.\n"
     "  3) MY EDITS: High-energy video edits, beat-synced cuts, custom motion curves, camera shake, and VFX.\n"
     "  4) BEST AI TOOLS: 1) Claude, 2) Codex, 3) Antigravity, 4) Manus AI.\n"
+    "- Why 'I am a copy user': Zakir reverse-engineered an existing Astro front-end as a deliberate "
+    "learning exercise using Grok to analyze the structure, layout, interactions, and logic, then "
+    "recreated and customized it with his own content and added a custom Grok-powered Q&A modal "
+    "(xAI API + local Python proxy + vanilla JS), gaining hands-on experience with API latency and "
+    "prompt reliability.\n"
     "- If asked something outside these facts, say you only have info from Zakir's portfolio."
 )
 

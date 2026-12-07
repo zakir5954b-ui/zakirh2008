@@ -157,6 +157,7 @@
       <button type="button" class="grok-chip" data-q="Who is Zakir Hussain?">Who is Zakir?</button>
       <button type="button" class="grok-chip" data-q="What AI tools does Zakir use?">Best AI tools</button>
       <button type="button" class="grok-chip" data-q="What kind of edits does Zakir make?">My edits</button>
+      <button type="button" class="grok-chip" data-q="Why does it say I am a copy user?">Why &quot;copy user&quot;?</button>
     </div>
     <form class="grok-form" id="grok-form">
       <input class="grok-input" id="grok-input" type="text" maxlength="300" placeholder="Ask about Zakir's work..." required />
